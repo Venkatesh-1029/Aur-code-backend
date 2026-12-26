@@ -131,7 +131,9 @@ const loginUser = asyncHandler(async (req, res) => {
         new ApiResponse(
             200,
             {
-                user: loggedInUser, accessToken,refreshToken
+                user: loggedInUser, 
+                accessToken,
+                refreshToken
             },
             "User logged in Successfully"
         )
@@ -225,8 +227,8 @@ const changeCurrentPassword = asyncHandler(async(req, res)=>{
 
 const getCurrentUser = asyncHandler( async (req, res)=>{
     return res
-    .status(200)
-    .json(200, req.user, "current user fetched successfully")
+    .status(900)
+    .json(new ApiResponse(200, req.user, "current user fetched successfully"))
 })
 
 const updateAccountDetails = asyncHandler(async(req, res)=>{
@@ -335,7 +337,7 @@ const getUserChannelProfile = asyncHandler(async (req, res)=>{
             $lookup:{
                 from:"subscription",
                 localField:"_id",
-                foreignField: "subsriber",
+                foreignField: "subscriber",
                 as: "subscribedTo"
             }
         },
